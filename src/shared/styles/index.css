@@ -1,5 +1,342 @@
 @import 'tailwindcss';
 
-/* 디자인이 확정되면 색상, 폰트 등 디자인 토큰을 여기에 추가한다. */
+/*
+ * 디자인 토큰. 출처: Figma "AIde — Design System" 06 Color System, 07 Typography, 08 Spacing & Radius
+ * 값을 바꿀 때는 Figma를 먼저 확인한다.
+ */
+
+/* 기본색. 컴포넌트에서 직접 쓰지 않고 아래 역할 토큰을 쓴다. */
+:root {
+  --white: #ffffff;
+
+  --sage-50: #f6f8f1;
+  --sage-100: #edf1e3;
+  --sage-200: #e5ebd7;
+  --sage-300: #cfd9b9;
+  --sage-400: #bcc99f;
+  --sage-500: #a8b38b;
+  --sage-600: #8c9b70;
+  --sage-700: #65754a;
+  --sage-800: #495a37;
+  --sage-900: #344329;
+  --sage-950: #202b19;
+
+  --warm-50: #fbfaf8;
+  --warm-100: #f8f6f1;
+  --warm-200: #eeece7;
+  --warm-300: #e2dfd8;
+  --warm-400: #c7c0b8;
+  --warm-500: #a39e96;
+  --warm-600: #77736c;
+  --warm-700: #5d5953;
+  --warm-800: #3d3b37;
+  --warm-900: #282824;
+  --warm-950: #181918;
+
+  --forest-100: #e0f4e9;
+  --forest-800: #185737;
+
+  --amber-100: #fff2d8;
+  --amber-800: #80500c;
+
+  --red-100: #fdebeb;
+  --red-800: #a32c30;
+
+  --sky-100: #e8f1fe;
+  --sky-800: #254f85;
+}
+
 @theme {
+  /* Tailwind 기본 색상(bg-red-500 등)을 꺼서 디자인 토큰만 쓰게 한다. */
+  --color-*: initial;
+
+  /* 배경 */
+  --color-canvas: var(--warm-100);
+  --color-surface: var(--white);
+  --color-subtle: var(--warm-50);
+
+  /* 글자 */
+  --color-ink: var(--warm-950);
+  --color-body: var(--warm-800);
+  --color-muted: var(--warm-700);
+  --color-inverse: var(--white);
+  --color-brand: var(--sage-800);
+
+  /* 아이콘 */
+  --color-icon: var(--warm-900);
+  --color-icon-secondary: var(--warm-700);
+
+  /* 선: line은 장식용 구분선, 입력창 경계는 line-input */
+  --color-line: var(--warm-300);
+  --color-line-input: var(--warm-600);
+  --color-line-selected: var(--sage-800);
+
+  /* 버튼과 선택 */
+  --color-action: var(--sage-800);
+  --color-action-hover: var(--sage-900);
+  --color-action-pressed: var(--sage-950);
+  --color-action-selected: var(--sage-200);
+  --color-action-disabled: var(--warm-200);
+  --color-action-danger: var(--red-800);
+
+  /* 포커스와 오버레이 */
+  --color-focus: var(--sage-900);
+  --color-focus-gap: var(--white);
+  --color-overlay-dim: #18191866;
+  --color-overlay-hover: #18191814;
+
+  /* 피드백: 글자, 아이콘, 테두리는 기본 이름, 배경은 -bg */
+  --color-success: var(--forest-800);
+  --color-success-bg: var(--forest-100);
+  --color-warning: var(--amber-800);
+  --color-warning-bg: var(--amber-100);
+  --color-error: var(--red-800);
+  --color-error-bg: var(--red-100);
+  --color-info: var(--sky-800);
+  --color-info-bg: var(--sky-100);
+
+  /* AI 제안, 이동 시간, 일정과 할 일 상태 */
+  --color-ai-suggestion: var(--sage-200);
+  --color-ai-thinking: var(--sage-100);
+  --color-ai-label: var(--sage-800);
+  --color-travel: var(--warm-200);
+  --color-travel-stripe: var(--warm-400);
+  --color-travel-text: var(--warm-800);
+  --color-travel-warning: var(--amber-100);
+  --color-event-conflict: var(--amber-800);
+  --color-event-selected: var(--sage-800);
+  --color-task-done: var(--warm-700);
+  --color-task-due: var(--amber-800);
+
+  /* 글꼴 */
+  --font-sans: 'Wanted Sans Variable', 'Wanted Sans', 'Noto Sans KR', system-ui, sans-serif;
+
+  /* 글자: 크기, 행간, 자간, 굵기가 함께 적용된다. 예: text-heading-01 */
+  --text-display-01: 3rem;
+  --text-display-01--line-height: calc(60 / 48);
+  --text-display-01--letter-spacing: -0.02em;
+  --text-display-01--font-weight: 700;
+  --text-display-02: 2.5rem;
+  --text-display-02--line-height: calc(52 / 40);
+  --text-display-02--letter-spacing: -0.02em;
+  --text-display-02--font-weight: 700;
+  --text-display-03: 2rem;
+  --text-display-03--line-height: calc(42 / 32);
+  --text-display-03--letter-spacing: -0.015em;
+  --text-display-03--font-weight: 700;
+  --text-heading-01: 1.75rem;
+  --text-heading-01--line-height: calc(38 / 28);
+  --text-heading-01--letter-spacing: -0.015em;
+  --text-heading-01--font-weight: 700;
+  --text-heading-02: 1.5rem;
+  --text-heading-02--line-height: calc(34 / 24);
+  --text-heading-02--letter-spacing: -0.015em;
+  --text-heading-02--font-weight: 700;
+  --text-heading-03: 1.375rem;
+  --text-heading-03--line-height: calc(30 / 22);
+  --text-heading-03--letter-spacing: -0.01em;
+  --text-heading-03--font-weight: 600;
+  --text-title-01: 1.25rem;
+  --text-title-01--line-height: calc(28 / 20);
+  --text-title-01--letter-spacing: -0.01em;
+  --text-title-01--font-weight: 700;
+  --text-title-02: 1.125rem;
+  --text-title-02--line-height: calc(26 / 18);
+  --text-title-02--letter-spacing: -0.01em;
+  --text-title-02--font-weight: 600;
+  --text-title-03: 1rem;
+  --text-title-03--line-height: calc(24 / 16);
+  --text-title-03--letter-spacing: -0.005em;
+  --text-title-03--font-weight: 600;
+  --text-body-01: 1rem;
+  --text-body-01--line-height: calc(26 / 16);
+  --text-body-01--letter-spacing: -0.005em;
+  --text-body-01--font-weight: 400;
+  --text-body-02: 0.9375rem;
+  --text-body-02--line-height: calc(24 / 15);
+  --text-body-02--letter-spacing: -0.005em;
+  --text-body-02--font-weight: 400;
+  --text-body-03: 0.875rem;
+  --text-body-03--line-height: calc(22 / 14);
+  --text-body-03--letter-spacing: -0.005em;
+  --text-body-03--font-weight: 400;
+  --text-label-01: 1rem;
+  --text-label-01--line-height: calc(24 / 16);
+  --text-label-01--letter-spacing: -0.005em;
+  --text-label-01--font-weight: 600;
+  --text-label-action: 0.9375rem;
+  --text-label-action--line-height: calc(22 / 15);
+  --text-label-action--font-weight: 600;
+  --text-label-02: 0.875rem;
+  --text-label-02--line-height: calc(20 / 14);
+  --text-label-02--font-weight: 600;
+  --text-caption-01: 0.8125rem;
+  --text-caption-01--line-height: calc(20 / 13);
+  --text-caption-01--font-weight: 500;
+  --text-caption-02: 0.75rem;
+  --text-caption-02--line-height: calc(18 / 12);
+  --text-caption-02--font-weight: 400;
+  --text-calendar-date: 1rem;
+  --text-calendar-date--line-height: calc(24 / 16);
+  --text-calendar-date--font-weight: 500;
+  --text-calendar-today: 1rem;
+  --text-calendar-today--line-height: calc(24 / 16);
+  --text-calendar-today--font-weight: 700;
+  --text-calendar-event: 0.875rem;
+  --text-calendar-event--line-height: calc(20 / 14);
+  --text-calendar-event--font-weight: 600;
+  --text-calendar-compact: 0.75rem;
+  --text-calendar-compact--line-height: calc(18 / 12);
+  --text-calendar-compact--font-weight: 500;
+  --text-calendar-more: 0.75rem;
+  --text-calendar-more--line-height: calc(18 / 12);
+  --text-calendar-more--font-weight: 600;
+  --text-calendar-time: 0.8125rem;
+  --text-calendar-time--line-height: calc(20 / 13);
+  --text-calendar-time--font-weight: 500;
+  --text-numeric-01: 2.5rem;
+  --text-numeric-01--line-height: calc(52 / 40);
+  --text-numeric-01--font-weight: 700;
+  --text-numeric-02: 2rem;
+  --text-numeric-02--line-height: calc(42 / 32);
+  --text-numeric-02--font-weight: 700;
+  --text-numeric-03: 1.5rem;
+  --text-numeric-03--line-height: calc(32 / 24);
+  --text-numeric-03--font-weight: 700;
+  --text-numeric-04: 1.125rem;
+  --text-numeric-04--line-height: calc(26 / 18);
+  --text-numeric-04--font-weight: 600;
+  --text-numeric-05: 0.875rem;
+  --text-numeric-05--line-height: calc(20 / 14);
+  --text-numeric-05--font-weight: 500;
+  --text-numeric-06: 0.75rem;
+  --text-numeric-06--line-height: calc(18 / 12);
+  --text-numeric-06--font-weight: 500;
+
+  /* 모서리: 칩과 토글은 rounded-full을 쓴다. */
+  --radius-event-compact: 6px; /* 월간과 짧은 일정 */
+  --radius-tag: 8px; /* 분류 태그 */
+  --radius-event: 10px; /* 주간 일정 */
+  --radius-control: 12px; /* 버튼과 입력창 */
+  --radius-card: 12px; /* 목록과 시간 선택 항목 */
+  --radius-grid: 16px; /* 시간표와 안내 띠 */
+  --radius-panel: 20px; /* 홈 하단 패널 */
+  --radius-dialog: 24px; /* 대화상자 */
+  --radius-hero: 32px; /* AI 추천 카드 */
+}
+
+/*
+ * 데이터에 따라 정해지는 색. 클래스 이름을 조합하면 Tailwind가 찾지 못하므로 style로 쓴다.
+ * 예: style={{ backgroundColor: `var(--color-calendar-${category}-${n})` }}
+ * static: 코드에서 클래스로 쓰이지 않아도 항상 CSS에 포함한다.
+ */
+@theme static {
+  /* 함께 가능한 시간: 0(0%) ~ 6(전원 가능). 글자는 0~5 ink, 6 inverse */
+  --color-availability-0: var(--warm-200);
+  --color-availability-1: var(--sage-100);
+  --color-availability-2: var(--sage-200);
+  --color-availability-3: var(--sage-300);
+  --color-availability-4: var(--sage-500);
+  --color-availability-5: var(--sage-600);
+  --color-availability-6: var(--sage-800);
+  --color-availability-pending: var(--white);
+  --color-availability-blocked: var(--warm-300);
+  --color-availability-my-choice: var(--sage-900);
+
+  /* 일정 분야: 배경 1~4, 글자 ink, 강조선 accent-1~4 */
+
+  /* 수업 */
+  --color-calendar-class-ink: #203d65;
+  --color-calendar-class-1: #dceaf9;
+  --color-calendar-class-2: #bde6f5;
+  --color-calendar-class-3: #b9cff6;
+  --color-calendar-class-4: #93bde6;
+  --color-calendar-class-accent-1: #466083;
+  --color-calendar-class-accent-2: #3f5f82;
+  --color-calendar-class-accent-3: #3f5a82;
+  --color-calendar-class-accent-4: #37577f;
+
+  /* 과제와 시험 */
+  --color-calendar-study-ink: #472966;
+  --color-calendar-study-1: #eae2f7;
+  --color-calendar-study-2: #eacaf4;
+  --color-calendar-study-3: #cfc6f4;
+  --color-calendar-study-4: #b9a5e4;
+  --color-calendar-study-accent-1: #684e83;
+  --color-calendar-study-accent-2: #684982;
+  --color-calendar-study-accent-3: #624882;
+  --color-calendar-study-accent-4: #5e427f;
+
+  /* 팀플 */
+  --color-calendar-team-ink: #104942;
+  --color-calendar-team-1: #d5eeea;
+  --color-calendar-team-2: #a6e6d4;
+  --color-calendar-team-3: #a1d8de;
+  --color-calendar-team-4: #75c6bd;
+  --color-calendar-team-accent-1: #376a64;
+  --color-calendar-team-accent-2: #2e685f;
+  --color-calendar-team-accent-3: #2d6661;
+  --color-calendar-team-accent-4: #24625b;
+
+  /* 알바 */
+  --color-calendar-work-ink: #642f13;
+  --color-calendar-work-1: #f8e3cf;
+  --color-calendar-work-2: #ffd2a6;
+  --color-calendar-work-3: #f8bfa6;
+  --color-calendar-work-4: #efa26d;
+  --color-calendar-work-accent-1: #825339;
+  --color-calendar-work-accent-2: #835030;
+  --color-calendar-work-accent-3: #824c30;
+  --color-calendar-work-accent-4: #804625;
+
+  /* 약속 */
+  --color-calendar-social-ink: #64243e;
+  --color-calendar-social-1: #f6dfe9;
+  --color-calendar-social-2: #fbcdc8;
+  --color-calendar-social-3: #f4b9d8;
+  --color-calendar-social-4: #eca0b0;
+  --color-calendar-social-accent-1: #814960;
+  --color-calendar-social-accent-2: #82465a;
+  --color-calendar-social-accent-3: #81425d;
+  --color-calendar-social-accent-4: #7f3d55;
+
+  /* 동아리와 대외활동 */
+  --color-calendar-club-ink: #594010;
+  --color-calendar-club-1: #faefc8;
+  --color-calendar-club-2: #f8e7a0;
+  --color-calendar-club-3: #fad592;
+  --color-calendar-club-4: #eec263;
+  --color-calendar-club-accent-1: #796335;
+  --color-calendar-club-accent-2: #79612d;
+  --color-calendar-club-accent-3: #795e2a;
+  --color-calendar-club-accent-4: #775a21;
+
+  /* 개인 */
+  --color-calendar-personal-ink: #304319;
+  --color-calendar-personal-1: #e3ebcf;
+  --color-calendar-personal-2: #c2e6c1;
+  --color-calendar-personal-3: #cfe299;
+  --color-calendar-personal-4: #a6c88b;
+  --color-calendar-personal-accent-1: #54653d;
+  --color-calendar-personal-accent-2: #4d643b;
+  --color-calendar-personal-accent-3: #506333;
+  --color-calendar-personal-accent-4: #485e30;
+
+  /* 기타 */
+  --color-calendar-other-ink: #383732;
+  --color-calendar-other-1: #eae7e1;
+  --color-calendar-other-2: #e2d6c8;
+  --color-calendar-other-3: #d2d9de;
+  --color-calendar-other-4: #bcbab2;
+  --color-calendar-other-accent-1: #5c5a55;
+  --color-calendar-other-accent-2: #5a5750;
+  --color-calendar-other-accent-3: #575754;
+  --color-calendar-other-accent-4: #52514c;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-body);
+  }
 }
