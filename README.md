@@ -42,6 +42,6 @@ import 방향은 `app → pages → features → shared`만 허용합니다.
 
 ## 브랜치와 커밋
 
-- `main`: 배포, `develop`: 개발 통합
+- `main`: 배포
 - 작업 브랜치: `feat/12-login`처럼 `타입/이슈번호-설명`
 - 커밋: `feat: 로그인 화면 추가`처럼 `타입: 제목`
