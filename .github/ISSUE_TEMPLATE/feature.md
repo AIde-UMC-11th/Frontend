@@ -2,6 +2,7 @@
 name: 기능
 about: 새로운 기능이나 화면 작업
 title: '[Feat] '
+labels: enhancement
 ---
 
 ## 설명
