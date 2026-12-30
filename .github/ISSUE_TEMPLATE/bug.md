@@ -1,6 +1,6 @@
 ---
-name: 버그
-about: 버그 제보
+name: 버그 제보
+about: 잘못 동작하는 부분 알리기
 title: '[Fix] '
 labels: bug
 ---
